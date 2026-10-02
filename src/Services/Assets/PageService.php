@@ -281,7 +281,10 @@ class PageService extends AbstractAssetService
                 continue;
             }
 
-            $langId = $component->isGlobal() ? 0 : ($this->lang->id?? Lang::default()->id ?? 0);
+            $langId = $this->lang->id;
+            if (! $component->isLocalized()) {
+                $langId = Lang::default()->id ?? 0;
+            }
 
             $models[] = [
                 'table' => 'template',
