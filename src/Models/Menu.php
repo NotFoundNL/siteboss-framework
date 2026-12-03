@@ -3,12 +3,12 @@
 namespace NotFound\Framework\Models;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use NotFound\Framework\Services\Assets\Enums\TemplateType;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 
 /**
  * NotFound\Framework\Models\Menu
@@ -59,9 +59,8 @@ use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
  */
 class Menu extends BaseModel
 {
-    use SoftDeletes;
     use HasTimestamps;
-
+    use SoftDeletes;
 
     protected $table = 'menu';
 
@@ -177,7 +176,6 @@ class Menu extends BaseModel
             ->whereNotNull('template_id')
             ->where('enabled', 1)
             ->orderby('order');
-
 
         $builder = $query->select(['id', 'parent_id', 'url', 'template_id'])
             ->where('parent_id', 0)
