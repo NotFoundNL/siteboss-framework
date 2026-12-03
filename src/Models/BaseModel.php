@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace NotFound\Framework\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use NotFound\Framework\Services\Assets\AssetValues;
 use NotFound\Framework\Services\Assets\TableService;
 
@@ -27,8 +27,8 @@ use NotFound\Framework\Services\Assets\TableService;
 class BaseModel extends Model
 {
     use HasFactory;
-    use SoftDeletes;
     use HasTimestamps;
+    use SoftDeletes;
 
     /**
      * Fetch the cached values for this model
