@@ -8,6 +8,7 @@ use NotFound\Framework\Helpers\Layout\Elements\AbstractLayout;
 use NotFound\Framework\Helpers\Layout\Elements\Table\LayoutTableColumn;
 use NotFound\Framework\Helpers\Layout\Inputs\LayoutInputTags;
 use NotFound\Framework\Services\Legacy\StatusColumn;
+use Override;
 
 class ComponentTags extends AbstractComponent
 {
@@ -51,6 +52,13 @@ class ComponentTags extends AbstractComponent
         }
 
         return $builder->get();
+    }
+
+
+    #[Override]
+    public function getDisplayValue()
+    {
+        return $this->getCurrentValue();
     }
 
     public function getCurrentValue()
