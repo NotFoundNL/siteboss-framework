@@ -113,7 +113,7 @@ class ComponentFile extends AbstractComponent
         $value = json_decode($this->currentValue) ?? new \stdClass;
 
         if (isset($value->name)) {
-            return (object) ['name' => $value->name, 'size' => $this->formatSize($value->size ?? 0)];
+            return (object) ['name' => $value->name, 'size' => isset($value->size) ? $this->formatSize($value->size) : 0];
         }
 
         return (object) ['empty' => true];
