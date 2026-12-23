@@ -87,6 +87,7 @@ return [
         'product_name' => env('APP_WHITELABEL_NAME', 'SiteBoss'),
         'product_logo' => env('APP_WHITELABEL_LOGO', '/siteboss/images/logo.svg'),
         'client_logo' => env('APP_CLIENT_LOGO'),
+        'primary_color' => env('APP_PRIMARY_COLOR'),
         'docs_url' => env('APP_CLIENT_DOCS_URL', 'https://docs.siteboss.nl'),
     ],
 
