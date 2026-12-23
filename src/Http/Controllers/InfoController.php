@@ -30,6 +30,7 @@ class InfoController extends Controller
                 'clientLogo' => config('siteboss.branding.client_logo'),
                 'productName' => config('siteboss.branding.product_name'),
                 'productLogo' => config('siteboss.branding.product_logo'),
+                'primaryColor' => config('siteboss.branding.primary_color'),
             ],
             'preferences' => $this->preferences(),
         ];
@@ -43,6 +44,7 @@ class InfoController extends Controller
         $settings->title = config('app.name');
         $settings->productName = config('siteboss.branding.product_name');
         $settings->productLogo = config('siteboss.branding.product_logo');
+        $settings->primaryColor = config('siteboss.branding.primary_color');
 
         $settings->background = (object) [
             'url' => config('siteboss.login.image_url'),
