@@ -112,13 +112,9 @@ class CmsUser extends User implements MustVerifyEmail
      *
      * Example: "!admin || user" or "form-data && admin" or "admin"
      */
-    public function checkRights(string $expression, bool $default = true): bool
+    public function checkRights(string|null $expression, bool $default = true): bool
     {
-        if ($expression == 'false') {
-            return true;
-        }
-
-        if ($expression === null || empty(trim($expression))) {
+        if (is_null($expression) || empty(trim($expression))) {
             return $default;
         }
 
